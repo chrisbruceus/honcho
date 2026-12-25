@@ -2,7 +2,8 @@
 set -e
 
 SERVICE="${1:-api}"
-VLLM_BASE_URL="${VLLM_BASE_URL:-http://10.0.2.100:8000/v1}"
+# The one copy of the local-LLM address; `lane-check` verifies it against the fleet lane registry (ADR 0018).
+VLLM_BASE_URL="${VLLM_BASE_URL:-http://10.0.2.100:8000/v1}" # lane: flash
 
 derive_vllm_api_key() {
 	if [ -n "${VLLM_API_KEY:-}" ]; then
